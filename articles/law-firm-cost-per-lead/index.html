@@ -451,7 +451,7 @@ body.fmt .slot-tag b{font-weight:800}
  </div>
  <section id="related" class="related">
   <h2>More on what ads cost, by industry</h2>
-  <ul><li><a href="/articles/cost-per-lead-by-industry/">Cost per lead by industry: what a lead from ads costs in 2026</a></li><li><a href="/articles/contractor-cost-per-lead/">How much does a contractor pay for a lead from ads?</a></li><li><a href="/articles/dentist-cost-per-new-patient/">How much does a dentist pay for a new patient from ads?</a></li><li><a href="/articles/entertainment-business-cost-per-customer/">How much does an entertainment business pay for a customer from ads?</a></li><li><a href="/articles/fashion-brand-cost-per-customer/">How much does a fashion or jewelry brand pay for a customer from ads?</a></li><li><a href="/articles/financial-advisor-cost-per-lead/">How much does a financial advisor pay for a lead from ads?</a></li></ul>
+  <ul><li><a href="/articles/cost-per-lead-by-industry/">Cost per lead by industry: what a lead from ads costs in 2026</a></li><li><a href="/articles/salon-cost-per-new-client/">How much does a salon pay for a new client from ads?</a></li><li><a href="/articles/school-cost-per-enrolled-student/">How much does a school pay for an enrolled student from ads?</a></li><li><a href="/articles/travel-business-cost-per-booking/">How much does a travel business pay for a booking from ads?</a></li><li><a href="/articles/wedding-vendor-cost-per-booking/">How much does a wedding vendor pay for a booking from ads?</a></li><li><a href="/articles/auto-repair-shop-cost-per-customer/">How much does an auto repair shop pay for a customer from ads?</a></li></ul>
  </section>
  <div class="sources">
   <div class="eyebrow">Sources</div>
@@ -513,6 +513,8 @@ body.fmt .slot-tag b{font-weight:800}
   const b=num($('b')),c=num($('c')),r=num($('r'))/100,v=num($('v'));const K=(document.getElementById('calculator')||{}).dataset?.kind||'funnel';
   if(K==='cost'){const oh=b*c/100,fee=b*r,tot=b+oh+fee;$('o1').textContent=money(oh);$('o2').textContent=money(fee);$('o3').textContent=money(tot);$('o4').textContent=money(tot/12);$('o5').textContent=v>0?'$'+(tot/v).toFixed(2):'—';return}
   if(K==='save'){const hm=b*52/12*r,val=hm*c,net=val-v;$('o1').textContent=Math.round(hm).toLocaleString('en-US');$('o2').textContent=money(val);$('o3').textContent=money(net);$('o4').textContent=money(net*12);$('o5').textContent=v>0?'$'+(val/v).toFixed(2):'—';return}
+  if(K==='startup'){const mp=c*r,left=mp-v;$('o1').textContent=money(mp);$('o2').textContent=money(left);$('o3').textContent=left>0?(b/left).toFixed(1)+' months':'Not yet';$('o4').textContent=money(left*12-b);$('o5').textContent=b>0?'$'+(mp*12/b).toFixed(2):'—';return}
+  if(K==='project'){const base=b*c,ct=base*r,tot=base+ct;$('o1').textContent=money(base);$('o2').textContent=money(ct);$('o3').textContent=money(tot);$('o4').textContent=v>0?money(tot/v):'—';$('o5').textContent=b>0?'$'+(tot/b).toFixed(2):'—';return}
   if(K==='share'){const yr=b*c/100,br=yr*r;$('o1').textContent=money(yr);$('o2').textContent=money(yr/12);$('o3').textContent=money(br);$('o4').textContent=money(yr-br);$('o5').textContent=v>0?money(yr/v):'—';return}
   const leads=c>0?Math.floor(b/c):0, pts=Math.round(leads*r);
   $('o1').textContent=leads.toLocaleString('en-US');
