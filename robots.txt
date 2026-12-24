@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://buildwithtrend.com/sitemap.xml
+Sitemap: https://buildwithtrend.com/articles/sitemap-articles.xml
