@@ -451,7 +451,7 @@ body.fmt .slot-tag b{font-weight:800}
  </div>
  <section id="related" class="related">
   <h2>What other big brands spend on advertising</h2>
-  <ul><li><a href="/articles/advertising-spend-by-company/">How much do big brands spend on advertising?</a></li><li><a href="/articles/estee-lauder-advertising-spend/">How much does Estée Lauder spend on advertising?</a></li><li><a href="/articles/home-depot-advertising-spend/">How much does Home Depot spend on advertising?</a></li><li><a href="/articles/lululemon-advertising-spend/">How much does Lululemon spend on advertising?</a></li><li><a href="/articles/mcdonalds-advertising-spend/">How much does McDonald&#x27;s spend on advertising?</a></li><li><a href="/articles/meta-advertising-spend/">How much does Meta spend on advertising?</a></li></ul>
+  <ul><li><a href="/articles/advertising-spend-by-company/">How much do big brands spend on advertising?</a></li><li><a href="/articles/booking-holdings-advertising-spend/">How much does Booking Holdings spend on advertising?</a></li><li><a href="/articles/chipotle-advertising-spend/">How much does Chipotle spend on advertising?</a></li><li><a href="/articles/coca-cola-vs-pepsico-advertising-spend/">Coca-Cola vs PepsiCo advertising spend: who spends more?</a></li><li><a href="/articles/crocs-advertising-spend/">How much does Crocs spend on advertising?</a></li><li><a href="/articles/delta-advertising-spend/">How much does Delta spend on advertising?</a></li></ul>
  </section>
  <div class="sources">
   <div class="eyebrow">Sources</div>
@@ -508,7 +508,7 @@ body.fmt .slot-tag b{font-weight:800}
 {
  const $=id=>document.getElementById(id);
  const num=el=>parseFloat(String(el.value).replace(/[^0-9.]/g,''))||0;
- const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+ const money=n=>(n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');
  const calc=()=>{
   const b=num($('b')),c=num($('c')),r=num($('r'))/100,v=num($('v'));const K=(document.getElementById('calculator')||{}).dataset?.kind||'funnel';
   if(K==='cost'){const oh=b*c/100,fee=b*r,tot=b+oh+fee;$('o1').textContent=money(oh);$('o2').textContent=money(fee);$('o3').textContent=money(tot);$('o4').textContent=money(tot/12);$('o5').textContent=v>0?'$'+(tot/v).toFixed(2):'—';return}
